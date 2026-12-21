@@ -230,13 +230,8 @@ published: false
 - → DNS の設定ミスではなく、もっと手前で詰まっている
 - 注意: この比較に使った 3 サイトは仮の例で、実際に「繋がる」と感じていたサイトは入っていない
   - example.com と zenn.dev は IPv6 にも対応しているのに、IPv6 でも名前解決の段階で失敗している
-  - 後の調査で分かる「IPv6 は通っていた」と食い違う
-  - 追加実験: ルーターモードに戻したあと、端末の IPv4 を止めて「IPv6 だけ」の状態を再現し、Tailscale のオン・オフで比べた
-    - どちらでも名前解決はでき、IPv6 対応の example.com と zenn.dev は IPv6 で `200`、IPv4 しか無い github.com は失敗
-    - → Tailscale は名前解決の失敗の原因ではなかった
-  - 残る仮説: 当時はブリッジモードで、端末が使う DNS（ポケット WiFi 本体の `fe80::…`、Tailscale もここへ転送する）がルーター機能と一緒に止まっていた（要確認）
-    - IPv6 の通信経路自体は生きていて、外部の DNS（`2606:4700:4700::1111`）に直接聞けば答えが返っていた（調査 3）のと辻褄が合う
-  - ブラウザで一部のサイトが開けたのは、DNS のキャッシュが残っていたサイトだった可能性がある（要確認）
+  - 後の調査で分かる「IPv6 は通っていた」と食い違う。名前解決を担っていた Tailscale の DNS が応答していなかった可能性が高い（要実験: IPv6 だけの状態を再現し、Tailscale のオン・オフで比べる）
+  - ブラウザで一部のサイトが開けたのは、DNS のキャッシュが残っていたサイトだった可能性もある（要確認）
 
 ```html-embed
 <div class="wrap"><div class="ov">
@@ -328,7 +323,8 @@ IPv6: curl: (28) Resolving timed out after 10005 milliseconds
 - `route -n get default` → `not in table`（IPv4 のデフォルトルートが無い）
 - `scutil --dns` を見たら DNS が `100.100.100.100`
   - Tailscale の MagicDNS だった
-  - Tailscale は真犯人ではない（オフにしても IPv4 は取れず、追加実験でも名前解決への影響はなかった）
+  - Tailscale は真犯人ではない（オフにしても IPv4 は取れなかった）
+  - ただし「IPv6 対応サイトまで名前解決に失敗した」のは Tailscale の DNS のせいかもしれない（要実験: IPv6 だけの状態を再現し、Tailscale のオン・オフで比べる）
 
 ```html-embed
 <div class="wrap"><div class="ov">
