@@ -37,14 +37,10 @@ published: false
   - Wi-Fi 側に `192.168.x.x` を DHCP で何台にも配る
   - 外に出るときに自分の `100.x` へ NAT。通信会社の CGNAT と合わせて二重 NAT になるが、携帯回線では普通
   - 外から来る通信は NAT とファイアウォールで止まる
-- ブリッジモード
-  - NAT をやめて、もらった `100.x` をそのまま 1 台に DHCP で渡す（IP パススルー）
-  - アドレスが 1 つしかないので、受け取れるのは 1 台だけ
-  - 本来は、後ろに自前のルーターを置くときに使うモード
 
 ```html-embed
 <div class="wrap">
-<div class="top"><b>ポケット WiFi の役割は、モードでどう変わるか</b>
+<div class="top"><b>ルーターモードでのポケット WiFi の役割</b>
 <span class="lg"><i class="sw on"></i>働いている <i class="sw stop"></i>停止 <i class="sw warn"></i>動きが変わる</span></div>
 <div class="mode ">
   <div class="head"><span class="tag ok">ルーターモード</span>（通常・今の設定）</div>
@@ -62,6 +58,66 @@ published: false
   </div>
   <div class="note">回線の IPv4 <span class="chip wan">100.x</span> はポケット WiFi が持ち、端末には NAT の内側の <span class="chip lan">192.168.x</span> を配る</div>
 </div>
+</div>
+<style>
+  .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px; min-width:640px; }
+  .lg { font-size:11px; color:#475569; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin:0 3px 0 8px; vertical-align:-1px; }
+  .sw.on { background:#dcfce7; border:1.5px solid #16a34a; } .sw.stop { background:#f1f5f9; border:1.5px dashed #94a3b8; } .sw.warn { background:#fee2e2; border:1.5px solid #dc2626; }
+  .mode { border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:12px; min-width:640px; background:#f8fafc; }
+  .bad-mode { background:#fff7f7; border-color:#fecaca; }
+  .head { font-weight:bold; margin-bottom:8px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; color:#fff; margin-right:4px; }
+  .tag.ok { background:#2563eb; } .tag.ng { background:#dc2626; }
+  .grid { display:flex; align-items:center; }
+  .devs { display:flex; flex-direction:column; gap:8px; width:112px; flex:none; }
+  .dev { display:flex; align-items:center; gap:4px; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:4px; font-size:11px; }
+  .dev svg { width:28px; height:28px; flex:none; }
+  .dev.off { border-style:dashed; color:#64748b; }
+  .link { flex:none; width:36px; text-align:center; font-size:10px; color:#475569; }
+  .line { border-top:2px solid #64748b; margin:2px 2px 0; position:relative; }
+  .line::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #64748b; }
+  .line.wave { border-top-style:dotted; }
+  .router { border:2px solid #2563eb; border-radius:10px; background:#fff; padding:6px; flex:1; min-width:0; }
+  .bad-mode .router { border-color:#dc2626; }
+  .rt { font-weight:bold; text-align:center; margin-bottom:4px; }
+  .sub { font-size:10px; color:#64748b; margin:6px 0 3px; }
+  .pipe { display:flex; align-items:stretch; }
+  .dist { display:flex; gap:6px; }
+  .dist .cell { flex:1; }
+  .arr { align-self:center; color:#64748b; padding:0 1px; font-size:11px; }
+  .cell { display:flex; gap:3px; border-radius:6px; padding:4px 2px; font-size:10.5px; flex:1; min-width:0; flex-direction:column; align-items:center; text-align:center; }
+  .dist .cell { flex-direction:row; text-align:left; width:auto; }
+  .cell b { font-size:11px; }
+  .cell .d { color:#334155; }
+  .ic { width:18px; height:18px; flex:none; }
+  .cell.on { background:#f0fdf4; border:1.5px solid #16a34a; color:#166534; }
+  .cell.stop { background:#f1f5f9; border:1.5px dashed #94a3b8; color:#94a3b8; }
+  .cell.stop b { text-decoration:line-through; } .cell.stop .d { color:#94a3b8; }
+  .cell.warn { background:#fef2f2; border:1.5px solid #dc2626; color:#991b1b; }
+  .box { background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:5px; text-align:center; width:92px; flex:none; font-size:11px; }
+  .box svg { width:30px; height:26px; display:block; margin:0 auto; }
+  .box .d { color:#334155; font-size:10.5px; }
+  .cl { border-top:1px dashed #cbd5e1; margin-top:5px; padding-top:3px; }
+  .chip { display:inline-block; padding:0 4px; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; }
+  .chip.lan { background:#dcfce7; color:#166534; } .chip.wan { background:#ffedd5; color:#9a3412; font-weight:bold; }
+  .chip.v6 { background:#ede9fe; color:#5b21b6; } .chip.none { background:#fee2e2; color:#991b1b; }
+  .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
+  small { color:#b91c1c; }
+  .note { margin-top:8px; font-size:11px; color:#334155; }
+</style>
+```
+
+- ブリッジモード
+  - NAT をやめて、もらった `100.x` をそのまま 1 台に DHCP で渡す（IP パススルー）
+  - アドレスが 1 つしかないので、受け取れるのは 1 台だけ
+  - 本来は、後ろに自前のルーターを置くときに使うモード
+
+```html-embed
+<div class="wrap">
+<div class="top"><b>ブリッジモードでのポケット WiFi の役割</b>
+<span class="lg"><i class="sw on"></i>働いている <i class="sw stop"></i>停止 <i class="sw warn"></i>動きが変わる</span></div>
 <div class="mode bad-mode">
   <div class="head"><span class="tag ng">ブリッジモード</span>（今回のトラブル時）</div>
   <div class="grid">
@@ -128,6 +184,8 @@ published: false
   .note { margin-top:8px; font-size:11px; color:#334155; }
 </style>
 ```
+
+
 
 ## 調査 1: まず DNS を疑う
 
