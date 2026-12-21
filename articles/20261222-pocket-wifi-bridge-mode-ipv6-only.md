@@ -229,20 +229,16 @@ published: false
 - → DNS の設定ミスではなく、もっと手前で詰まっている
 
 ```html-embed
-<div class="wrap"><div class="inv">
+<div class="wrap"><div class="ov">
 <div class="top"><b>調査 1: 名前解決できるか</b><span class="what">調べたもの: DNS（ドメイン名 → IP アドレス）</span></div>
-<div class="row">
-  <div class="n focus"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><b>端末</b><div class="d"><span class="chip cmd">dig</span> <span class="chip cmd">curl</span></div></div>
-  <div class="stack">
-    <div class="ar"><span class="lbl">github.com の A / AAAA は？</span><div class="ln"><span class="x">✕</span></div><span class="lbl ng">timed out</span></div>
-    <div class="ar"><span class="lbl">github.com の A は？</span><div class="ln"><span class="x">✕</span></div><span class="lbl ng">timed out</span></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="n"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="14" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><rect x="10" y="26" width="28" height="14" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><circle cx="16" cy="13" r="2" fill="#475569"/><circle cx="16" cy="33" r="2" fill="#475569"/></svg><b>既定の DNS</b><div class="d"><span class="chip">100.100.100.100</span><br>（Tailscale）</div></div>
-    <div class="n"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="14" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><rect x="10" y="26" width="28" height="14" rx="2" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><circle cx="16" cy="13" r="2" fill="#475569"/><circle cx="16" cy="33" r="2" fill="#475569"/></svg><b>外部の DNS</b><div class="d"><span class="chip">1.1.1.1</span></div></div>
-  </div>
+<div class="cols">
+  <div class="col term"><div class="ch"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>端末</div><div class="c hl"><span class="st"></span><b>アプリ</b><br><span class="chip cmd">dig</span> <span class="chip cmd">curl</span> <span class="chip cmd">ping</span></div><div class="c hl bad"><span class="st">✕</span><b>DNS 設定</b><br><span class="chip">100.100.100.100</span>（Tailscale）</div><div class="c"><span class="st"></span><b>ルーティングテーブル</b><br>IPv4 / IPv6 の出口</div><div class="c"><span class="st"></span><b>アドレス</b><br>IPv4 ／ IPv6</div><div class="c"><span class="st"></span><b>DHCP クライアント</b><br>IPv4 アドレスを要求</div></div>
+  <div class="lk"><div class="a hl bad">DNS 問い合わせ<div class="ln"><span class="x">✕</span></div></div></div>
+  <div class="col pw"><div class="ch"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>ポケット WiFi</div><div class="c"><span class="st"></span><b>DHCP サーバー</b><br>IPv4 アドレスを割り当て</div><div class="c"><span class="st"></span><b>RA</b><br>IPv6 の範囲を通知</div><div class="c"><span class="st"></span><b>中継</b><br>パケットを回線へ</div></div>
+  <div class="lk"><div class="a"><div class="ln"></div></div></div>
+  <div class="col net"><div class="ch"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>インターネット</div><div class="c hl bad"><span class="st">✕</span><b>DNS サーバー</b><br><span class="chip">1.1.1.1</span></div><div class="c"><span class="st"></span><b>Web サイト</b><br>github.com など</div></div>
 </div>
-<div class="res">既定の DNS にも外部の DNS にも届かない → DNS の設定ではなく、もっと手前で詰まっている</div>
+<div class="res">既定の DNS（Tailscale）にも外部の DNS（1.1.1.1）にも届かず timed out → DNS の設定ではなく、もっと手前で詰まっている</div>
 </div></div>
 <style>
   .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
@@ -253,25 +249,33 @@ published: false
   .chip.cmd { background:#1f2937; color:#f9fafb; }
   .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
   .ic { width:18px; height:18px; flex:none; }
-  .inv { min-width:640px; }
+  .ov { min-width:640px; }
   .what { display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:1px 10px; font-size:11px; font-weight:bold; }
-  .row { display:flex; align-items:center; margin-top:10px; }
-  .n { flex:none; width:118px; text-align:center; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:5px; font-size:11px; }
-  .n svg { width:34px; height:28px; display:block; margin:0 auto; }
-  .n.focus { border:2px solid #2563eb; background:#eff6ff; }
-  .n .d { font-size:10.5px; color:#334155; }
-  .ar { flex:1; text-align:center; font-size:10.5px; color:#475569; position:relative; padding:0 4px; }
-  .ar .ln { border-top:2px solid #64748b; margin:3px 0; position:relative; }
-  .ar .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #64748b; }
-  .ar .ln.back::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #94a3b8; }
-  .ar .ln.dash { border-top:2px dashed #94a3b8; }
-  .ar .x { position:absolute; left:50%; top:-1px; transform:translate(-50%,-50%); font-size:18px; color:#dc2626; font-weight:bold; background:#fff; padding:0 2px; line-height:1; }
-  .ar .lbl { display:block; }
-  .ar .ng { color:#b91c1c; font-weight:bold; margin-top:8px; }
-  .stack { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .cols { display:flex; align-items:stretch; }
+  .col { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px; background:#f8fafc; display:flex; flex-direction:column; gap:4px; }
+  .col.term { width:205px; } .col.pw { width:150px; } .col.net { width:120px; }
+  .ch { display:flex; align-items:center; gap:4px; font-weight:bold; font-size:11.5px; }
+  .ch svg { width:26px; height:22px; flex:none; }
+  .c { border:1.5px solid #cbd5e1; border-radius:6px; padding:3px 5px; font-size:10.5px; background:#fff; color:#64748b; opacity:.45; }
+  .c b { font-size:10.5px; }
+  .c.hl { opacity:1; border:2px solid #2563eb; background:#eff6ff; color:#1f2937; box-shadow:0 0 0 3px #dbeafe; }
+  .c.hl.bad { border-color:#dc2626; background:#fef2f2; box-shadow:0 0 0 3px #fee2e2; }
+  .c.hl.good { border-color:#16a34a; background:#f0fdf4; box-shadow:0 0 0 3px #dcfce7; }
+  .c .st { float:right; font-weight:bold; }
+  .c.bad .st { color:#dc2626; } .c.good .st { color:#16a34a; }
+  .lk { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:0 4px; min-width:56px; }
+  .a { text-align:center; font-size:10px; color:#94a3b8; position:relative; opacity:.5; }
+  .a.hl { color:#1f2937; opacity:1; font-weight:bold; }
+  .a .ln { border-top:2px solid #cbd5e1; margin:3px 0; position:relative; }
+  .a.hl .ln { border-top-color:#2563eb; }
+  .a.hl.bad .ln { border-top-color:#dc2626; border-top-style:dashed; }
+  .a .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #cbd5e1; }
+  .a.hl .ln::after { border-left-color:#2563eb; } .a.hl.bad .ln::after { border-left-color:#dc2626; }
+  .a.back .ln::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #cbd5e1; }
+  .a.hl.back.bad .ln::after { border-right-color:#dc2626; border-left-color:transparent; }
+  .a .x { position:absolute; left:50%; top:-9px; transform:translateX(-50%); color:#dc2626; font-size:16px; background:#fff; line-height:1; }
+  .a .x.start { left:6px; }
   .res { margin-top:10px; font-size:11.5px; border-top:1px dashed #cbd5e1; padding-top:6px; }
-  .rt-tbl { margin-top:4px; border:1px solid #cbd5e1; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10px; text-align:left; padding:2px 4px; background:#fff; }
-  .rt-tbl .no { color:#b91c1c; font-weight:bold; }
 </style>
 ```
 
@@ -287,7 +291,26 @@ for h in $hosts; do
 done
 ```
 
-<!-- 実行結果（マスク済み）: 確認後に追記 -->
+- 実行結果（抜粋）
+
+```text
+== example.com
+A(既定DNS):    ;; connection timed out; no servers could be reached
+AAAA(既定DNS): ;; connection timed out; no servers could be reached
+A(1.1.1.1):    ;; connection timed out; no servers could be reached
+IPv4: curl: (28) Resolving timed out after 10002 milliseconds
+000 10.002357s
+IPv6: curl: (28) Resolving timed out after 10002 milliseconds
+000 10.002228s
+== github.com
+A(既定DNS):    ;; connection timed out; no servers could be reached
+AAAA(既定DNS): ;; connection timed out; no servers could be reached
+A(1.1.1.1):    ;; connection timed out; no servers could be reached
+IPv4: curl: (28) Resolving timed out after 10003 milliseconds
+000 10.004007s
+IPv6: curl: (28) Resolving timed out after 10005 milliseconds
+000 10.005676s
+```
 
 ## 調査 2: IP を直打ちしても外に出られない
 
@@ -299,17 +322,16 @@ done
   - ただし「IPv6 対応サイトまで名前解決に失敗した」のは Tailscale の DNS のせいかもしれない（要実験: IPv6 だけの状態を再現し、Tailscale のオン・オフで比べる）
 
 ```html-embed
-<div class="wrap"><div class="inv">
+<div class="wrap"><div class="ov">
 <div class="top"><b>調査 2: IP アドレス直打ちで外に出られるか</b><span class="what">調べたもの: IP の経路（ルーティング）</span></div>
-<div class="row">
-  <div class="n focus" style="width:170px"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><b>端末</b><div class="d"><span class="chip cmd">ping</span> <span class="chip cmd">curl</span> <span class="chip cmd">route</span></div>
-    <div class="rt-tbl">IPv4 ルーティングテーブル<br>default → <span class="no">（なし）</span></div></div>
-  <div class="ar"><span class="lbl">1.1.1.1 へ（DNS を使わない）</span><div class="ln"><span class="x" style="left:12%">✕</span></div><span class="lbl ng">No route to host</span></div>
-  <div class="n"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg><b>ポケット WiFi</b></div>
-  <div class="ar"><div class="ln dash"></div></div>
-  <div class="n"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg><b>1.1.1.1</b></div>
+<div class="cols">
+  <div class="col term"><div class="ch"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>端末</div><div class="c hl"><span class="st"></span><b>アプリ</b><br><span class="chip cmd">dig</span> <span class="chip cmd">curl</span> <span class="chip cmd">ping</span></div><div class="c"><span class="st"></span><b>DNS 設定</b><br><span class="chip">100.100.100.100</span>（Tailscale）</div><div class="c hl bad"><span class="st">✕</span><b>ルーティングテーブル</b><br>IPv4 の出口（default）が<b>無い</b></div><div class="c"><span class="st"></span><b>アドレス</b><br>IPv4 ／ IPv6</div><div class="c"><span class="st"></span><b>DHCP クライアント</b><br>IPv4 アドレスを要求</div></div>
+  <div class="lk"><div class="a hl bad">1.1.1.1 へ（DNS なし）<div class="ln"><span class="x start">✕</span></div></div></div>
+  <div class="col pw"><div class="ch"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>ポケット WiFi</div><div class="c"><span class="st"></span><b>DHCP サーバー</b><br>IPv4 アドレスを割り当て</div><div class="c"><span class="st"></span><b>RA</b><br>IPv6 の範囲を通知</div><div class="c"><span class="st"></span><b>中継</b><br>パケットを回線へ</div></div>
+  <div class="lk"><div class="a"><div class="ln"></div></div></div>
+  <div class="col net"><div class="ch"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>インターネット</div><div class="c"><span class="st"></span><b>DNS サーバー</b><br><span class="chip">1.1.1.1</span></div><div class="c"><span class="st"></span><b>Web サイト</b><br>github.com など</div></div>
 </div>
-<div class="res">IPv4 の出口（デフォルトルート）が端末に無いので、パケットが端末から出ていかない</div>
+<div class="res">IPv4 の出口が端末に無いので、パケットが端末から出ていかない（No route to host）</div>
 </div></div>
 <style>
   .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
@@ -320,25 +342,33 @@ done
   .chip.cmd { background:#1f2937; color:#f9fafb; }
   .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
   .ic { width:18px; height:18px; flex:none; }
-  .inv { min-width:640px; }
+  .ov { min-width:640px; }
   .what { display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:1px 10px; font-size:11px; font-weight:bold; }
-  .row { display:flex; align-items:center; margin-top:10px; }
-  .n { flex:none; width:118px; text-align:center; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:5px; font-size:11px; }
-  .n svg { width:34px; height:28px; display:block; margin:0 auto; }
-  .n.focus { border:2px solid #2563eb; background:#eff6ff; }
-  .n .d { font-size:10.5px; color:#334155; }
-  .ar { flex:1; text-align:center; font-size:10.5px; color:#475569; position:relative; padding:0 4px; }
-  .ar .ln { border-top:2px solid #64748b; margin:3px 0; position:relative; }
-  .ar .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #64748b; }
-  .ar .ln.back::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #94a3b8; }
-  .ar .ln.dash { border-top:2px dashed #94a3b8; }
-  .ar .x { position:absolute; left:50%; top:-1px; transform:translate(-50%,-50%); font-size:18px; color:#dc2626; font-weight:bold; background:#fff; padding:0 2px; line-height:1; }
-  .ar .lbl { display:block; }
-  .ar .ng { color:#b91c1c; font-weight:bold; margin-top:8px; }
-  .stack { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .cols { display:flex; align-items:stretch; }
+  .col { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px; background:#f8fafc; display:flex; flex-direction:column; gap:4px; }
+  .col.term { width:205px; } .col.pw { width:150px; } .col.net { width:120px; }
+  .ch { display:flex; align-items:center; gap:4px; font-weight:bold; font-size:11.5px; }
+  .ch svg { width:26px; height:22px; flex:none; }
+  .c { border:1.5px solid #cbd5e1; border-radius:6px; padding:3px 5px; font-size:10.5px; background:#fff; color:#64748b; opacity:.45; }
+  .c b { font-size:10.5px; }
+  .c.hl { opacity:1; border:2px solid #2563eb; background:#eff6ff; color:#1f2937; box-shadow:0 0 0 3px #dbeafe; }
+  .c.hl.bad { border-color:#dc2626; background:#fef2f2; box-shadow:0 0 0 3px #fee2e2; }
+  .c.hl.good { border-color:#16a34a; background:#f0fdf4; box-shadow:0 0 0 3px #dcfce7; }
+  .c .st { float:right; font-weight:bold; }
+  .c.bad .st { color:#dc2626; } .c.good .st { color:#16a34a; }
+  .lk { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:0 4px; min-width:56px; }
+  .a { text-align:center; font-size:10px; color:#94a3b8; position:relative; opacity:.5; }
+  .a.hl { color:#1f2937; opacity:1; font-weight:bold; }
+  .a .ln { border-top:2px solid #cbd5e1; margin:3px 0; position:relative; }
+  .a.hl .ln { border-top-color:#2563eb; }
+  .a.hl.bad .ln { border-top-color:#dc2626; border-top-style:dashed; }
+  .a .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #cbd5e1; }
+  .a.hl .ln::after { border-left-color:#2563eb; } .a.hl.bad .ln::after { border-left-color:#dc2626; }
+  .a.back .ln::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #cbd5e1; }
+  .a.hl.back.bad .ln::after { border-right-color:#dc2626; border-left-color:transparent; }
+  .a .x { position:absolute; left:50%; top:-9px; transform:translateX(-50%); color:#dc2626; font-size:16px; background:#fff; line-height:1; }
+  .a .x.start { left:6px; }
   .res { margin-top:10px; font-size:11.5px; border-top:1px dashed #cbd5e1; padding-top:6px; }
-  .rt-tbl { margin-top:4px; border:1px solid #cbd5e1; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10px; text-align:left; padding:2px 4px; background:#fff; }
-  .rt-tbl .no { color:#b91c1c; font-weight:bold; }
 </style>
 ```
 
@@ -354,7 +384,32 @@ route -n get default | grep gateway
 scutil --dns | grep nameserver | sort -u
 ```
 
-<!-- 実行結果（マスク済み）: 確認後に追記 -->
+- 実行結果
+
+```text
+$ ping -c 3 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: No route to host
+ping: sendto: No route to host
+Request timeout for icmp_seq 0
+...
+3 packets transmitted, 0 packets received, 100.0% packet loss
+
+$ curl -sS -o /dev/null -w '%{http_code} %{time_total}s\n' --max-time 10 https://1.1.1.1
+curl: (7) Failed to connect to 1.1.1.1 port 443 after 10 ms: Couldn't connect to server
+000 0.010181s
+
+$ dig +short +time=3 +tries=1 +tcp @1.1.1.1 github.com
+;; Connection to 1.1.1.1#53(1.1.1.1) for github.com failed: network unreachable.
+
+$ route -n get default | grep gateway
+route: writing to routing socket: not in table
+
+$ scutil --dns | grep nameserver | sort -u
+  nameserver[0] : 100.100.100.100
+  nameserver[0] : fe80::xxxx:xxxx:xxxx:xxxx%en0
+  nameserver[1] : fd7a:115c:a1e0::53
+```
 
 ## 調査 3: ルーティングテーブルを読む
 
@@ -365,6 +420,57 @@ scutil --dns | grep nameserver | sort -u
 - `ping6` で IPv6 だけなら外まで届くことを確認
 - → **IPv6 対応サイトだけ繋がり、IPv4 しか無いサイト（例: github.com）は繋がらない**。これが「一部だけ繋がる」の正体
   - Claude などのアプリが使えていたのも IPv6 経由だったと思われる
+
+```html-embed
+<div class="wrap"><div class="ov">
+<div class="top"><b>調査 3: アドレスと経路を IPv4 / IPv6 で比べる</b><span class="what">調べたもの: アドレスとルーティングテーブル</span></div>
+<div class="cols">
+  <div class="col term"><div class="ch"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>端末</div><div class="c"><span class="st"></span><b>アプリ</b><br><span class="chip cmd">dig</span> <span class="chip cmd">curl</span> <span class="chip cmd">ping</span></div><div class="c"><span class="st"></span><b>DNS 設定</b><br><span class="chip">100.100.100.100</span>（Tailscale）</div><div class="c hl"><span class="st"></span><b>ルーティングテーブル</b><br>IPv4 の出口なし ／ IPv6 の出口あり</div><div class="c hl bad"><span class="st">✕</span><b>アドレス</b><br>IPv4 <b>なし</b> ／ IPv6 <span class="chip v6">2001:268:…</span> あり</div><div class="c"><span class="st"></span><b>DHCP クライアント</b><br>IPv4 アドレスを要求</div></div>
+  <div class="lk"><div class="a hl">IPv6 は通る<div class="ln"></div></div><div class="a hl bad">IPv4 は出られない<div class="ln"><span class="x start">✕</span></div></div></div>
+  <div class="col pw"><div class="ch"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>ポケット WiFi</div><div class="c"><span class="st"></span><b>DHCP サーバー</b><br>IPv4 アドレスを割り当て</div><div class="c hl good"><span class="st">✓</span><b>RA</b><br>IPv6 の範囲を通知（届いている）</div><div class="c"><span class="st"></span><b>中継</b><br>パケットを回線へ</div></div>
+  <div class="lk"><div class="a hl">IPv6 は通る<div class="ln"></div></div></div>
+  <div class="col net"><div class="ch"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>インターネット</div><div class="c"><span class="st"></span><b>DNS サーバー</b><br><span class="chip">1.1.1.1</span></div><div class="c"><span class="st"></span><b>Web サイト</b><br>github.com など</div></div>
+</div>
+<div class="res">IPv6 だけ使える状態 → IPv6 に対応したサイトだけ繋がる。IPv4 アドレスが無いのが問題</div>
+</div></div>
+<style>
+  .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px; min-width:640px; }
+  .chip { display:inline-block; padding:0 4px; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; }
+  .chip.lan { background:#dcfce7; color:#166534; } .chip.wan { background:#ffedd5; color:#9a3412; font-weight:bold; }
+  .chip.v6 { background:#ede9fe; color:#5b21b6; } .chip.none { background:#fee2e2; color:#991b1b; }
+  .chip.cmd { background:#1f2937; color:#f9fafb; }
+  .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
+  .ic { width:18px; height:18px; flex:none; }
+  .ov { min-width:640px; }
+  .what { display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:1px 10px; font-size:11px; font-weight:bold; }
+  .cols { display:flex; align-items:stretch; }
+  .col { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px; background:#f8fafc; display:flex; flex-direction:column; gap:4px; }
+  .col.term { width:205px; } .col.pw { width:150px; } .col.net { width:120px; }
+  .ch { display:flex; align-items:center; gap:4px; font-weight:bold; font-size:11.5px; }
+  .ch svg { width:26px; height:22px; flex:none; }
+  .c { border:1.5px solid #cbd5e1; border-radius:6px; padding:3px 5px; font-size:10.5px; background:#fff; color:#64748b; opacity:.45; }
+  .c b { font-size:10.5px; }
+  .c.hl { opacity:1; border:2px solid #2563eb; background:#eff6ff; color:#1f2937; box-shadow:0 0 0 3px #dbeafe; }
+  .c.hl.bad { border-color:#dc2626; background:#fef2f2; box-shadow:0 0 0 3px #fee2e2; }
+  .c.hl.good { border-color:#16a34a; background:#f0fdf4; box-shadow:0 0 0 3px #dcfce7; }
+  .c .st { float:right; font-weight:bold; }
+  .c.bad .st { color:#dc2626; } .c.good .st { color:#16a34a; }
+  .lk { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:0 4px; min-width:56px; }
+  .a { text-align:center; font-size:10px; color:#94a3b8; position:relative; opacity:.5; }
+  .a.hl { color:#1f2937; opacity:1; font-weight:bold; }
+  .a .ln { border-top:2px solid #cbd5e1; margin:3px 0; position:relative; }
+  .a.hl .ln { border-top-color:#2563eb; }
+  .a.hl.bad .ln { border-top-color:#dc2626; border-top-style:dashed; }
+  .a .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #cbd5e1; }
+  .a.hl .ln::after { border-left-color:#2563eb; } .a.hl.bad .ln::after { border-left-color:#dc2626; }
+  .a.back .ln::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #cbd5e1; }
+  .a.hl.back.bad .ln::after { border-right-color:#dc2626; border-left-color:transparent; }
+  .a .x { position:absolute; left:50%; top:-9px; transform:translateX(-50%); color:#dc2626; font-size:16px; background:#fff; line-height:1; }
+  .a .x.start { left:6px; }
+  .res { margin-top:10px; font-size:11.5px; border-top:1px dashed #cbd5e1; padding-top:6px; }
+</style>
+```
 
 ```html-embed
 <div class="wrap">
@@ -437,7 +543,50 @@ ping6 -c 3 2606:4700:4700::1111
 dig +short +time=3 +tries=1 @2606:4700:4700::1111 github.com A
 ```
 
-<!-- 実行結果（マスク済み）: 確認後に追記 -->
+- 実行結果（抜粋）
+
+```text
+$ networksetup -getinfo Wi-Fi
+DHCP Configuration
+Client ID:
+IPv6: Automatic
+IPv6 IP address: none
+IPv6 Router: none
+Wi-Fi ID: xx:xx:xx:xx:xx:xx
+
+$ ifconfig | grep -E '^[a-z]|inet'   # en0 と utun4 だけ抜粋
+en0: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500
+        inet6 fe80::xxxx:xxxx:xxxx:xxxx%en0 prefixlen 64 secured scopeid 0xb
+        inet6 2001:268:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx prefixlen 64 autoconf secured
+        inet6 2001:268:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx prefixlen 64 autoconf temporary
+utun4: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 1280
+        inet 100.xx.xx.xx --> 100.xx.xx.xx netmask 0xffffffff
+        inet6 fd7a:115c:a1e0::xxxx:xxxx prefixlen 48
+
+$ netstat -rn   # 抜粋
+Internet:
+Destination        Gateway            Flags               Netif Expire
+default            link#20            UCSIg               utun4
+100.64/10          link#20            UCS                 utun4
+100.100.100.100/32 link#20            UCS                 utun4
+（Tailscale の他ノード宛ての経路は省略）
+
+Internet6:
+Destination                    Gateway                          Flags   Netif Expire
+default                        fe80::xxxx:xxxx:xxxx:xxxx%en0    UGcg    en0
+default                        fd7a:115c:a1e0::                 UGcIg   utun4
+2001:268:xxxx:xxxx::/64        link#11                          UC      en0
+
+$ ping6 -c 3 2606:4700:4700::1111
+PING6(56=40+8+8 bytes) 2001:268:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx --> 2606:4700:4700::1111
+16 bytes from 2606:4700:4700::1111, icmp_seq=0 hlim=53 time=54.456 ms
+16 bytes from 2606:4700:4700::1111, icmp_seq=1 hlim=53 time=71.388 ms
+16 bytes from 2606:4700:4700::1111, icmp_seq=2 hlim=53 time=43.156 ms
+3 packets transmitted, 3 packets received, 0.0% packet loss
+
+$ dig +short +time=3 +tries=1 @2606:4700:4700::1111 github.com A
+20.27.163.208
+```
 
 ## 調査 4: tcpdump で DHCP を覗く
 
@@ -448,15 +597,14 @@ dig +short +time=3 +tries=1 @2606:4700:4700::1111 github.com A
 - WiMAX 本体を再起動したら IPv4（`100.x`）が取れて復旧
 
 ```html-embed
-<div class="wrap"><div class="inv">
+<div class="wrap"><div class="ov">
 <div class="top"><b>調査 4: IPv4 アドレスをもらえているか</b><span class="what">調べたもの: DHCP（IPv4 アドレスの割り当て）</span></div>
-<div class="row">
-  <div class="n focus"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><b>端末</b><div class="d">DHCP クライアント<br><span class="chip cmd">tcpdump</span></div></div>
-  <div class="stack">
-    <div class="ar"><span class="lbl">① Discover（アドレスをください）× 6 回</span><div class="ln"></div><span class="lbl">宛先 255.255.255.255（ブロードキャスト）</span></div>
-    <div class="ar"><span class="lbl">② Offer（このアドレスをどうぞ）</span><div class="ln dash back"><span class="x">✕</span></div><span class="lbl ng">1 回も返ってこない</span></div>
-  </div>
-  <div class="n"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg><b>ポケット WiFi</b><div class="d">DHCP サーバー</div></div>
+<div class="cols">
+  <div class="col term"><div class="ch"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>端末</div><div class="c"><span class="st"></span><b>アプリ</b><br><span class="chip cmd">dig</span> <span class="chip cmd">curl</span> <span class="chip cmd">ping</span></div><div class="c"><span class="st"></span><b>DNS 設定</b><br><span class="chip">100.100.100.100</span>（Tailscale）</div><div class="c"><span class="st"></span><b>ルーティングテーブル</b><br>IPv4 / IPv6 の出口</div><div class="c"><span class="st"></span><b>アドレス</b><br>IPv4 ／ IPv6</div><div class="c hl"><span class="st"></span><b>DHCP クライアント</b><br>Discover を 6 回送信</div></div>
+  <div class="lk"><div class="a hl">① Discover × 6<div class="ln"></div></div><div class="a hl bad back">② Offer<div class="ln"><span class="x">✕</span></div></div></div>
+  <div class="col pw"><div class="ch"><svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>ポケット WiFi</div><div class="c hl bad"><span class="st">✕</span><b>DHCP サーバー</b><br>Offer を返さない</div><div class="c"><span class="st"></span><b>RA</b><br>IPv6 の範囲を通知</div><div class="c"><span class="st"></span><b>中継</b><br>パケットを回線へ</div></div>
+  <div class="lk"><div class="a"><div class="ln"></div></div></div>
+  <div class="col net"><div class="ch"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>インターネット</div><div class="c"><span class="st"></span><b>DNS サーバー</b><br><span class="chip">1.1.1.1</span></div><div class="c"><span class="st"></span><b>Web サイト</b><br>github.com など</div></div>
 </div>
 <div class="res">端末は何度も要求しているのに、ポケット WiFi の DHCP サーバーが応答していない → IPv4 アドレスが無い原因はここ</div>
 </div></div>
@@ -469,25 +617,33 @@ dig +short +time=3 +tries=1 @2606:4700:4700::1111 github.com A
   .chip.cmd { background:#1f2937; color:#f9fafb; }
   .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
   .ic { width:18px; height:18px; flex:none; }
-  .inv { min-width:640px; }
+  .ov { min-width:640px; }
   .what { display:inline-block; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:999px; padding:1px 10px; font-size:11px; font-weight:bold; }
-  .row { display:flex; align-items:center; margin-top:10px; }
-  .n { flex:none; width:118px; text-align:center; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:5px; font-size:11px; }
-  .n svg { width:34px; height:28px; display:block; margin:0 auto; }
-  .n.focus { border:2px solid #2563eb; background:#eff6ff; }
-  .n .d { font-size:10.5px; color:#334155; }
-  .ar { flex:1; text-align:center; font-size:10.5px; color:#475569; position:relative; padding:0 4px; }
-  .ar .ln { border-top:2px solid #64748b; margin:3px 0; position:relative; }
-  .ar .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #64748b; }
-  .ar .ln.back::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #94a3b8; }
-  .ar .ln.dash { border-top:2px dashed #94a3b8; }
-  .ar .x { position:absolute; left:50%; top:-1px; transform:translate(-50%,-50%); font-size:18px; color:#dc2626; font-weight:bold; background:#fff; padding:0 2px; line-height:1; }
-  .ar .lbl { display:block; }
-  .ar .ng { color:#b91c1c; font-weight:bold; margin-top:8px; }
-  .stack { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .cols { display:flex; align-items:stretch; }
+  .col { border:1.5px solid #cbd5e1; border-radius:10px; padding:6px; background:#f8fafc; display:flex; flex-direction:column; gap:4px; }
+  .col.term { width:205px; } .col.pw { width:150px; } .col.net { width:120px; }
+  .ch { display:flex; align-items:center; gap:4px; font-weight:bold; font-size:11.5px; }
+  .ch svg { width:26px; height:22px; flex:none; }
+  .c { border:1.5px solid #cbd5e1; border-radius:6px; padding:3px 5px; font-size:10.5px; background:#fff; color:#64748b; opacity:.45; }
+  .c b { font-size:10.5px; }
+  .c.hl { opacity:1; border:2px solid #2563eb; background:#eff6ff; color:#1f2937; box-shadow:0 0 0 3px #dbeafe; }
+  .c.hl.bad { border-color:#dc2626; background:#fef2f2; box-shadow:0 0 0 3px #fee2e2; }
+  .c.hl.good { border-color:#16a34a; background:#f0fdf4; box-shadow:0 0 0 3px #dcfce7; }
+  .c .st { float:right; font-weight:bold; }
+  .c.bad .st { color:#dc2626; } .c.good .st { color:#16a34a; }
+  .lk { flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:0 4px; min-width:56px; }
+  .a { text-align:center; font-size:10px; color:#94a3b8; position:relative; opacity:.5; }
+  .a.hl { color:#1f2937; opacity:1; font-weight:bold; }
+  .a .ln { border-top:2px solid #cbd5e1; margin:3px 0; position:relative; }
+  .a.hl .ln { border-top-color:#2563eb; }
+  .a.hl.bad .ln { border-top-color:#dc2626; border-top-style:dashed; }
+  .a .ln::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #cbd5e1; }
+  .a.hl .ln::after { border-left-color:#2563eb; } .a.hl.bad .ln::after { border-left-color:#dc2626; }
+  .a.back .ln::after { right:auto; left:-2px; border-left:5px solid transparent; border-right:7px solid #cbd5e1; }
+  .a.hl.back.bad .ln::after { border-right-color:#dc2626; border-left-color:transparent; }
+  .a .x { position:absolute; left:50%; top:-9px; transform:translateX(-50%); color:#dc2626; font-size:16px; background:#fff; line-height:1; }
+  .a .x.start { left:6px; }
   .res { margin-top:10px; font-size:11.5px; border-top:1px dashed #cbd5e1; padding-top:6px; }
-  .rt-tbl { margin-top:4px; border:1px solid #cbd5e1; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10px; text-align:left; padding:2px 4px; background:#fff; }
-  .rt-tbl .no { color:#b91c1c; font-weight:bold; }
 </style>
 ```
 
@@ -498,7 +654,25 @@ sudo tcpdump -ni en0 -v port 67 or port 68
 sudo ipconfig set en0 DHCP
 ```
 
-<!-- 実行結果（マスク済み）: 確認後に追記 -->
+- 実行結果（6 回分のうち 1 回目）
+
+```text
+00:18:49.454669 IP (tos 0x0, ttl 255, id 32558, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from xx:xx:xx:xx:xx:xx, length 300, xid 0xde9d039d, Flags [none]
+          Client-Ethernet-Address xx:xx:xx:xx:xx:xx
+          Vendor-rfc1048 Extensions
+            Magic Cookie 0x63825363
+            DHCP-Message (53), length 1: Discover
+            Parameter-Request (55), length 13:
+              Subnet-Mask (1), Classless-Static-Route (121), Default-Gateway (3), Domain-Name-Server (6)
+              ...
+            Client-ID (61), length 7: ether xx:xx:xx:xx:xx:xx
+            Lease-Time (51), length 4: 7776000
+            Hostname (12), length 3: "Mac"
+（同じ Discover があと 5 回。Offer は 1 回も無し）
+^C
+6 packets captured
+```
 
 ## 真犯人: ブリッジモード
 
