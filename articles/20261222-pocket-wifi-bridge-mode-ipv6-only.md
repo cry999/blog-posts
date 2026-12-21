@@ -11,16 +11,14 @@ topics:
 published: false
 ---
 
-<!--
-叩き台（骨子）です。箇条書きは議論用。仕上げで文章化する。
-公開前の注意: MAC アドレス、IPv6 のグローバルアドレス、SSID、Tailscale のノード名などはマスクする（本文では xx で伏せてある）
--->
+<!-- 叩き台（骨子）。箇条書きは議論用で、仕上げで文章化する -->
+<!-- 公開前の注意: MAC アドレス、IPv6 のグローバルアドレス、SSID、Tailscale のノード名などはマスクする（本文では xx で伏せてある） -->
 
 ## はじめに
 
 - WiMAX のポケット WiFi を Mac 1 台で使っている
 - 症状: 繋がるサイトと繋がらないサイトがある。どこが悪いのか見当がつかない
-- ついでに「セキュアな設定」にしたかった。暗号化はなし → WPA2-PSK/WPA3-SAE に変えたばかりだが、正直よく分かっていない
+- ついでに「セキュアな設定」にしたかった
 - この記事は、原因を一つずつ潰していった体験記
 - 結論を先に: ポケット WiFi が**ブリッジモード**になっていて、Mac に IPv4 が配られず IPv6 だけで通信していた
 
@@ -44,7 +42,46 @@ published: false
   - アドレスが 1 つしかないので、受け取れるのは 1 台だけ
   - 本来は、後ろに自前のルーターを置くときに使うモード
 
-![ルーターモードとブリッジモードの違い](/images/20261222-pocket-wifi-bridge-mode-ipv6-only/architecture.png)
+```html-embed
+<div class="fig">
+  <div class="title">ルーターモード（通常）</div>
+  <div class="row">
+    <div class="node">Mac<br><small>IPv4: 192.168.x.x<br>IPv6: 2001:268:...</small></div>
+    <div class="edge">Wi-Fi<br>→</div>
+    <div class="node hl">ポケット WiFi<br><small>DHCP / NAT / FW<br>WAN: 100.x</small></div>
+    <div class="edge">4G/5G<br>→</div>
+    <div class="node">通信会社の網<br><small>CGNAT</small></div>
+    <div class="edge"><br>→</div>
+    <div class="node cloud">インターネット</div>
+  </div>
+  <div class="title">ブリッジモード（今回の状態）</div>
+  <div class="row">
+    <div class="node bad">Mac<br><small>IPv4: 100.x（1 台だけ）<br>IPv6: 2001:268:...</small></div>
+    <div class="edge">Wi-Fi<br>→</div>
+    <div class="node">ポケット WiFi<br><small>中継のみ<br>（IP パススルー）</small></div>
+    <div class="edge">4G/5G<br>→</div>
+    <div class="node">通信会社の網<br><small>CGNAT</small></div>
+    <div class="edge"><br>→</div>
+    <div class="node cloud">インターネット</div>
+  </div>
+  <ul class="note">
+    <li>IPv4: DHCP で 100.x を 1 台にだけ渡す。MAC アドレスが変わると Offer が返らない</li>
+    <li>IPv6: ルーター広告（RA）を受けて各端末が自分でアドレスを作る。影響なし</li>
+  </ul>
+</div>
+<style>
+  .fig { font-family: sans-serif; font-size: 13px; color: #333; padding: 8px; }
+  .title { font-weight: bold; margin: 12px 0 6px; }
+  .row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .node { border: 2px solid #888; border-radius: 8px; padding: 6px 8px; text-align: center; background: #fff; min-width: 96px; }
+  .node small { color: #555; font-size: 11px; }
+  .hl { border-color: #3ea8ff; background: #eaf5ff; }
+  .bad { border-color: #e06c6c; background: #fdeeee; }
+  .cloud { border-radius: 24px; border-style: dashed; }
+  .edge { text-align: center; color: #666; font-size: 11px; min-width: 40px; }
+  .note { margin: 12px 0 0; padding-left: 20px; color: #444; }
+</style>
+```
 
 ## 調査 1: まず DNS を疑う
 
@@ -60,7 +97,9 @@ published: false
 - `ping 1.1.1.1` → `No route to host`
 - `route -n get default` → `not in table`（IPv4 のデフォルトルートが無い）
 - `scutil --dns` を見たら DNS が `100.100.100.100`
-  - Tailscale の MagicDNS だった。DNS が Tailscale に横取りされていたのも dig 全滅の一因（要確認: どこまで影響していたか）
+  - Tailscale の MagicDNS だった
+  - Tailscale は真犯人ではない（オフにしても IPv4 は取れなかった）
+  - ただし「IPv6 対応サイトまで名前解決に失敗した」のは Tailscale の DNS のせいかもしれない（要実験: IPv6 だけの状態を再現し、Tailscale のオン・オフで比べる）
 
 ## 調査 3: ルーティングテーブルを読む
 
@@ -110,7 +149,10 @@ published: false
 - 管理画面のパスワードを初期値から変更
 - プライバシーセパレーター有効（同じ Wi-Fi の端末同士の直接通信は遮断。Tailscale 経由なら通る）
 - ファームウェアは自動更新、DMZ はオフ
-- 教訓: 本体の設定を変えたら再起動する
+- 教訓: 再起動で直ったら「原因は設定ではなく、本体が覚えている状態にある」と疑う
+  - 今回、本体が覚えていた状態は「`100.x` をどの MAC アドレスに渡したか」という割り当て
+  - 再起動はその状態を消すだけなので、MAC が変わればまた詰まる。根本対策はブリッジモードを切ること
+  - 一般論として、ルーターは DHCP の割り当てや NAT の対応表などの状態を持っていて、設定を変えても古い状態が残ることがある（要確認: この機種で設定変更が即時反映されるか）
 
 ## まとめ
 
