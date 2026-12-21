@@ -320,7 +320,6 @@ IPv6: curl: (28) Resolving timed out after 10005 milliseconds
 - `scutil --dns` を見たら DNS が `100.100.100.100`
   - Tailscale の MagicDNS だった
   - Tailscale は真犯人ではない（オフにしても IPv4 は取れなかった）
-  - ただし「IPv6 対応サイトまで名前解決に失敗した」のは Tailscale の DNS のせいかもしれない（要実験: IPv6 だけの状態を再現し、Tailscale のオン・オフで比べる）
 
 ```html-embed
 <div class="wrap"><div class="ov">
