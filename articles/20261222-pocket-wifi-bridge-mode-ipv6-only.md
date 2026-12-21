@@ -46,7 +46,7 @@ published: false
 <div class="mode ">
   <div class="head"><span class="tag ok">ルーターモード</span>（通常・今の設定）</div>
   <div class="grid">
-    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>Mac</b><br><span class="chip lan">192.168.x.10</span> <span class="ok-t">✓</span></div></div><div class="dev "><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#1e3a8a"/></svg><div><b>2 台目</b><br><span class="chip lan">192.168.x.11</span> <span class="ok-t">✓</span></div></div></div>
+    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>端末 A</b><br><span class="chip lan">192.168.x.10</span> <span class="ok-t">✓</span></div></div><div class="dev "><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#1e3a8a"/></svg><div><b>端末 B</b><br><span class="chip lan">192.168.x.11</span> <span class="ok-t">✓</span></div></div></div>
     <div class="link">Wi-Fi<div class="line"></div></div>
     <div class="router">
       <div class="rt">ポケット WiFi の中身</div>
@@ -115,7 +115,12 @@ published: false
   - アドレスが 1 つしかないので、受け取れるのは 1 台だけ（多くの機種では「最初に接続した端末」か「MAC アドレスで指定した端末」）
     - ブリッジモード／IP パススルーは RFC で標準化された機能ではなく、メーカーごとの実装。例: [UniFi Mobile Router](https://help.ui.com/hc/en-us/articles/31173602814103-UniFi-Mobile-Router-Network-Modes)、[Inseego FX4100](https://inseego.com/resources/product-documentation/wavemaker-fx4100/user-guide/configuration/managing-your-network/lan-tab/ip-passthrough/)
     - 呼び名はメーカーごとにばらばら。UniFi では、DHCP を止めて既存ネットワークに任せる「Ethernet Bridge」と、モバイル網の IP を 1 台に渡す「LTE Passthrough」が別のモード。今回の機種の「ブリッジモード」は本体の DHCP が `100.x` を配っていたので、後者（IP パススルー）に当たる
-    - 今回の機種の挙動はマニュアル未確認（要確認）。DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
+    - 今回の機種（Speed Wi-Fi DOCK 5G 01 / CPS01）の[取扱説明書 詳細版](https://www.uqwimax.jp/wimax/files/terms/cps01_torisetsu_shousai.pdf)の記述
+      - 「ブリッジモード」をオンにすると、ルーター機能を停止し、接続できる端末は 1 台だけになります（p.56、5-6）
+      - ブリッジモードで起動後は、最初の 1 台だけ接続できます（p.56、注意）
+      - 本来の想定は、ドックにつないだ有線 LAN 接続での利用（p.42、3-3）
+    - マニュアルに「IP パススルー」という言葉や、端末にどのアドレスを渡すかの記述は無い。端末が DHCP で `100.x` を受け取っていた観測から、IP パススルー相当と判断した
+    - DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
   - 本来は、後ろに自前のルーターを置くときに使うモード
 
 ```html-embed
@@ -125,7 +130,7 @@ published: false
 <div class="mode bad-mode">
   <div class="head"><span class="tag ng">ブリッジモード</span>（今回のトラブル時）</div>
   <div class="grid">
-    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>Mac</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div></div><div class="dev off"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg><div><b>2 台目／MAC が<br>変わった Mac</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div></div></div>
+    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>端末 A</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div></div><div class="dev off"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg><div><b>端末 B／MAC が<br>変わった端末 A</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div></div></div>
     <div class="link">Wi-Fi<div class="line"></div></div>
     <div class="router">
       <div class="rt">ポケット WiFi の中身</div>
@@ -136,7 +141,7 @@ published: false
     <div class="link">4G/5G<div class="line wave"></div></div>
     <div class="box"><svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg><b>通信会社</b><div class="d">CGNAT<br><span class="chip wan">100.x</span> → グローバル</div><div class="cl"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg><b>インターネット</b></div></div>
   </div>
-  <div class="note">NAT とファイアウォールが止まり、<span class="chip wan">100.x</span> がそのまま 1 台に渡る。2 台目や MAC が変わった端末には IPv4 が無い。IPv6 は RA のままなので影響なし</div>
+  <div class="note">NAT とファイアウォールが止まり、<span class="chip wan">100.x</span> がそのまま 1 台に渡る。端末 B や MAC アドレスが変わった端末には IPv4 が無い。IPv6 は RA のままなので影響なし</div>
 </div>
 </div>
 <style>
@@ -227,7 +232,7 @@ published: false
   <div class="zone net"><span class="zl">インターネット</span></div>
   <div class="node mac">
     <svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>
-    <b>Mac</b>
+    <b>端末</b>
     <div class="addr"><span class="chip v6">IPv6 ✓</span><span class="chip none">IPv4 なし</span></div>
   </div>
   <div class="node pw">
@@ -248,7 +253,7 @@ published: false
     <span class="wall">✕</span>
   </div>
   <div class="cap c6"><span class="chip v6">IPv6</span> アドレスもルートもある → 届く（IPv6 対応サイトは表示できる）</div>
-  <div class="cap c4"><span class="chip wan">IPv4</span> アドレスもルートも無い → Mac から送り出せない（No route to host）</div>
+  <div class="cap c4"><span class="chip wan">IPv4</span> アドレスもルートも無い → 端末から送り出せない（No route to host）</div>
 </div>
 </div>
 <style>
@@ -318,7 +323,7 @@ published: false
 - ルーターモード（ブリッジモード OFF）
 - 暗号化: WPA3-SAE のみ
 - 管理画面のパスワードを初期値から変更
-- プライバシーセパレーター有効（同じ Wi-Fi の端末同士の直接通信は遮断。Tailscale 経由なら通る）
+- プライバシーセパレーター有効（この機種では SSID 間の通信を遮断する機能。同じ SSID の端末同士は通信できる。取扱説明書 詳細版 p.75）
 - ファームウェアは自動更新、DMZ はオフ
 - 教訓: 再起動で直ったら「原因は設定ではなく、本体が覚えている状態にある」と疑う
   - 今回、本体が覚えていた状態は「`100.x` をどの MAC アドレスに渡したか」という割り当て
