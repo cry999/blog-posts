@@ -110,18 +110,15 @@ published: false
 </style>
 ```
 
-- ブリッジモード
-  - NAT をやめて、もらった `100.x` をそのまま 1 台に DHCP で渡す（IP パススルー）
-  - アドレスが 1 つしかないので、受け取れるのは 1 台だけ（多くの機種では「最初に接続した端末」か「MAC アドレスで指定した端末」）
-    - ブリッジモード／IP パススルーは RFC で標準化された機能ではなく、メーカーごとの実装。例: [UniFi Mobile Router](https://help.ui.com/hc/en-us/articles/31173602814103-UniFi-Mobile-Router-Network-Modes)、[Inseego FX4100](https://inseego.com/resources/product-documentation/wavemaker-fx4100/user-guide/configuration/managing-your-network/lan-tab/ip-passthrough/)
-    - 呼び名はメーカーごとにばらばら。UniFi では、DHCP を止めて既存ネットワークに任せる「Ethernet Bridge」と、モバイル網の IP を 1 台に渡す「LTE Passthrough」が別のモード。今回の機種の「ブリッジモード」は本体の DHCP が `100.x` を配っていたので、後者（IP パススルー）に当たる
-    - 今回の機種（Speed Wi-Fi DOCK 5G 01 / CPS01）の[取扱説明書 詳細版](https://www.uqwimax.jp/wimax/files/terms/cps01_torisetsu_shousai.pdf)の記述
-      - 「ブリッジモード」をオンにすると、ルーター機能を停止し、接続できる端末は 1 台だけになります（p.56、5-6）
-      - ブリッジモードで起動後は、最初の 1 台だけ接続できます（p.56、注意）
-      - 本来の想定は、ドックにつないだ有線 LAN 接続での利用（p.42、3-3）
-    - マニュアルに「IP パススルー」という言葉や、端末にどのアドレスを渡すかの記述は無い。端末が DHCP で `100.x` を受け取っていた観測から、IP パススルー相当と判断した
-    - DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
-  - 本来は、後ろに自前のルーターを置くときに使うモード
+- ブリッジモード（今回の機種 Speed Wi-Fi DOCK 5G 01 / CPS01 の[取扱説明書 詳細版](https://www.uqwimax.jp/wimax/files/terms/cps01_torisetsu_shousai.pdf)より）
+  - 「ブリッジモード」をオンにすると、ルーター機能を停止し、接続できる端末は 1 台だけになります（p.56、5-6）
+  - ブリッジモードで起動後は、最初の 1 台だけ接続できます（p.56、注意）
+  - 本来の想定は、ドックにつないだ有線 LAN 接続での利用（p.42、3-3）
+  - 「ブリッジモード」が指す中身はメーカーによって違うので、ここではこの機種のマニュアルの記述だけを根拠にする
+- マニュアルに書かれていない部分（今回の観測）
+  - ブリッジモード中、端末は DHCP で回線側の `100.x` を受け取っていた（NAT が止まり、回線のアドレスがそのまま渡っていた）
+  - 「最初の 1 台」の判定は MAC アドレス単位とみられる。プライベート Wi-Fi アドレスで MAC が変わった同じ Mac も「2 台目」扱いになり、IPv4 が配られなかった（要確認）
+  - DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
 
 ```html-embed
 <div class="wrap">
