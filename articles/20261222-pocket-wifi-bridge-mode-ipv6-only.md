@@ -117,7 +117,9 @@ published: false
   - 「ブリッジモード」が指す中身はメーカーによって違うので、ここではこの機種のマニュアルの記述だけを根拠にする
 - マニュアルに書かれていない部分（今回の観測）
   - ブリッジモード中、端末は DHCP で回線側の `100.x` を受け取っていた（NAT が止まり、回線のアドレスがそのまま渡っていた）
-  - 「最初の 1 台」の判定は MAC アドレス単位とみられる。プライベート Wi-Fi アドレスで MAC が変わった同じ Mac も「2 台目」扱いになり、IPv4 が配られなかった（要確認）
+  - 再起動前は、プライベート Wi-Fi アドレス（固定）でもオフ（本来の MAC）でも IPv4 が取れなかった
+  - 再起動後は、オフでも固定でも IPv4 が取れた。MAC を変えたこと自体が原因とは言い切れない
+  - 再起動前に何が「1 台目」の枠を握っていたのかは未解明（要確認: 古い接続や割り当てが残っていた可能性）
   - DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
 
 ```html-embed
@@ -127,7 +129,7 @@ published: false
 <div class="mode bad-mode">
   <div class="head"><span class="tag ng">ブリッジモード</span>（今回のトラブル時）</div>
   <div class="grid">
-    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>端末 A</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div></div><div class="dev off"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg><div><b>端末 B／MAC が<br>変わった端末 A</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div></div></div>
+    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>端末 A</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div></div><div class="dev off"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg><div><b>端末 B</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div></div></div>
     <div class="link">Wi-Fi<div class="line"></div></div>
     <div class="router">
       <div class="rt">ポケット WiFi の中身</div>
@@ -138,7 +140,7 @@ published: false
     <div class="link">4G/5G<div class="line wave"></div></div>
     <div class="box"><svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg><b>通信会社</b><div class="d">CGNAT<br><span class="chip wan">100.x</span> → グローバル</div><div class="cl"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg><b>インターネット</b></div></div>
   </div>
-  <div class="note">NAT とファイアウォールが止まり、<span class="chip wan">100.x</span> がそのまま 1 台に渡る。端末 B や MAC アドレスが変わった端末には IPv4 が無い。IPv6 は RA のままなので影響なし</div>
+  <div class="note">ルーター機能が止まり、<span class="chip wan">100.x</span> がそのまま最初の 1 台に渡る。2 台目の端末 B には IPv4 が無い。IPv6 は RA のままなので影響なし</div>
 </div>
 </div>
 <style>
@@ -297,10 +299,10 @@ published: false
 
 - 取れた IPv4 が `192.168.x` ではなく `100.x` → 回線のアドレスがそのまま渡されている＝ブリッジモード
 - 管理画面を見たら実際にブリッジモードが ON だった（いつ ON にしたかは覚えていない）
-- 推測される仕組み（要確認: 機種の実装に依存）
-  - `100.x` は 1 つしかなく、最初に受け取った MAC アドレスに紐づく
-  - プライベートアドレスの切り替えなどで MAC が変わると、本体は新しい Discover に答えられない
-  - 再起動で割り当てがリセットされて一時的に直る
+- マニュアルで分かること: ブリッジモードはルーター機能を止め、最初の 1 台だけ接続できる
+- 分かっていないこと: 再起動前に何がその「1 台」の枠を握っていて、Mac の Discover に応答がなかったのか（要確認）
+  - 当初は MAC アドレスの切り替えを疑ったが、再起動後はどちらの MAC でも IPv4 が取れたので、それだけでは説明できない
+- 再起動で一時的に直ったが、ブリッジモードのままでは同じことが起きうる
   - IPv6 は RA で各自がアドレスを作るので、この問題の影響を受けなかった
 - ブリッジモードをオフにしたら `192.168.x.x` が配られ、全サイトが IPv4/IPv6 とも正常に
 
@@ -323,8 +325,8 @@ published: false
 - プライバシーセパレーター有効（この機種では SSID 間の通信を遮断する機能。同じ SSID の端末同士は通信できる。取扱説明書 詳細版 p.75）
 - ファームウェアは自動更新、DMZ はオフ
 - 教訓: 再起動で直ったら「原因は設定ではなく、本体が覚えている状態にある」と疑う
-  - 今回、本体が覚えていた状態は「`100.x` をどの MAC アドレスに渡したか」という割り当て
-  - 再起動はその状態を消すだけなので、MAC が変わればまた詰まる。根本対策はブリッジモードを切ること
+  - 今回は、ブリッジモードの「1 台だけ」の枠を何かが握ったままになっていた状態が、再起動で消えたと考えられる（中身は未解明）
+  - 再起動は状態を消すだけで原因は残る。根本対策はブリッジモードを切ること
   - 一般論として、ルーターは DHCP の割り当てや NAT の対応表などの状態を持っていて、設定を変えても古い状態が残ることがある（要確認: この機種で設定変更が即時反映されるか）
 
 ## まとめ
