@@ -8,7 +8,7 @@ topics:
   - "ipv6"
   - "dhcp"
   - "macos"
-published: false
+published: true
 ---
 
 ## はじめに
