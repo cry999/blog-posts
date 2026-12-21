@@ -44,111 +44,88 @@ published: false
 
 ```html-embed
 <div class="wrap">
-<div class="lead">注目: 回線の IPv4 アドレス <span class="chip wan">100.x</span> を持っているのは誰か</div>
-
-<div class="mode">
+<div class="top"><b>ポケット WiFi の役割は、モードでどう変わるか</b>
+<span class="lg"><i class="sw on"></i>働いている <i class="sw stop"></i>停止 <i class="sw warn"></i>動きが変わる</span></div>
+<div class="mode ">
   <div class="head"><span class="tag ok">ルーターモード</span>（通常・今の設定）</div>
   <div class="grid">
-    <div class="devs">
-      <div class="dev">
-        <svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>
-        <div><b>Mac</b><br><span class="chip lan">192.168.x.10</span> <span class="ok-t">✓</span></div>
-      </div>
-      <div class="dev">
-        <svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#1e3a8a"/></svg>
-        <div><b>2 台目</b><br><span class="chip lan">192.168.x.11</span> <span class="ok-t">✓</span></div>
-      </div>
-    </div>
+    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>Mac</b><br><span class="chip lan">192.168.x.10</span> <span class="ok-t">✓</span></div></div><div class="dev "><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#1e3a8a"/></svg><div><b>2 台目</b><br><span class="chip lan">192.168.x.11</span> <span class="ok-t">✓</span></div></div></div>
     <div class="link">Wi-Fi<div class="line"></div></div>
-    <div class="box router">
-      <svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>
-      <b>ポケット WiFi</b>
-      <div class="role">DHCP: 何台にも配る</div>
-      <div class="role">NAT: 192.168.x → <span class="chip wan">100.x</span></div>
-      <div class="role">🛡 外からの通信を遮断</div>
+    <div class="router">
+      <div class="rt">ポケット WiFi の中身</div>
+      <div class="pipe"><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg><div><b>Wi-Fi 親機</b><div class="d">WPA3 で暗号化</div></div></div><div class="arr">→</div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>NAT</b><div class="d"><span class="chip lan">192.168.x</span>⇄<span class="chip wan">100.x</span></div></div></div><div class="arr">→</div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><b>ファイア<br>ウォール</b><div class="d">外からの接続を遮断</div></div></div><div class="arr">→</div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M12 10v11M8 21h8M8 6a5 5 0 0 0 0 7M16 6a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9" r="1.6" fill="currentColor"/></svg><div><b>モデム</b><div class="d">回線から <span class="chip wan">100.x</span><br>と IPv6 を受け取る</div></div></div></div>
+      <div class="sub">アドレスの配布</div>
+      <div class="dist"><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></svg><div><b>DHCP（IPv4）</b><div class="d"><span class="chip lan">192.168.x</span> を何台にも配る</div></div></div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></svg><div><b>RA（IPv6）</b><div class="d"><span class="chip v6">2001:268:…</span> の範囲を広告</div></div></div></div>
     </div>
     <div class="link">4G/5G<div class="line wave"></div></div>
-    <div class="box">
-      <svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <b>通信会社の網</b>
-      <div class="role">CGNAT: <span class="chip wan">100.x</span><br>→ グローバル IP</div>
-    </div>
-    <div class="link"><div class="line"></div></div>
-    <div class="box cloud">
-      <svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>
-      <b>インターネット</b>
-    </div>
+    <div class="box"><svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg><b>通信会社</b><div class="d">CGNAT<br><span class="chip wan">100.x</span> → グローバル</div><div class="cl"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg><b>インターネット</b></div></div>
   </div>
+  <div class="note">回線の IPv4 <span class="chip wan">100.x</span> はポケット WiFi が持ち、端末には NAT の内側の <span class="chip lan">192.168.x</span> を配る</div>
 </div>
-
 <div class="mode bad-mode">
   <div class="head"><span class="tag ng">ブリッジモード</span>（今回のトラブル時）</div>
   <div class="grid">
-    <div class="devs">
-      <div class="dev">
-        <svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>
-        <div><b>Mac</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div>
-      </div>
-      <div class="dev off">
-        <svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg>
-        <div><b>MAC が変わった Mac<br>／2 台目</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div>
-      </div>
-    </div>
+    <div class="devs"><div class="dev "><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg><div><b>Mac</b><br><span class="chip wan">100.x</span> <span class="ok-t">✓</span><br><small>回線にほぼ直結</small></div></div><div class="dev off"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="38" r="2" fill="#94a3b8"/></svg><div><b>2 台目／MAC が<br>変わった Mac</b><br><span class="chip none">IPv4 なし</span> <span class="ng-t">✕</span></div></div></div>
     <div class="link">Wi-Fi<div class="line"></div></div>
-    <div class="box router pass">
-      <svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M4 33h56" stroke="#dc2626" stroke-width="2.5"/><path d="M54 28l6 5-6 5" fill="none" stroke="#dc2626" stroke-width="2.5"/></svg>
-      <b>ポケット WiFi</b>
-      <div class="role">素通り（IP パススルー）</div>
-      <div class="role strike">NAT・ファイアウォール</div>
-      <div class="role">DHCP: <span class="chip wan">100.x</span> を 1 台だけに</div>
+    <div class="router">
+      <div class="rt">ポケット WiFi の中身</div>
+      <div class="pipe"><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg><div><b>Wi-Fi 親機</b><div class="d">WPA3 で暗号化</div></div></div><div class="arr">→</div><div class="cell stop"><svg viewBox="0 0 24 24" class="ic"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>NAT</b><div class="d">停止（素通り）</div></div></div><div class="arr">→</div><div class="cell stop"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><b>ファイア<br>ウォール</b><div class="d">停止（素通り）</div></div></div><div class="arr">→</div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M12 10v11M8 21h8M8 6a5 5 0 0 0 0 7M16 6a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9" r="1.6" fill="currentColor"/></svg><div><b>モデム</b><div class="d">回線から <span class="chip wan">100.x</span><br>と IPv6 を受け取る</div></div></div></div>
+      <div class="sub">アドレスの配布</div>
+      <div class="dist"><div class="cell warn"><svg viewBox="0 0 24 24" class="ic"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></svg><div><b>DHCP（IPv4）</b><div class="d"><span class="chip wan">100.x</span> を 1 台だけに渡す</div></div></div><div class="cell on"><svg viewBox="0 0 24 24" class="ic"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></svg><div><b>RA（IPv6）</b><div class="d"><span class="chip v6">2001:268:…</span> の範囲を広告</div></div></div></div>
     </div>
     <div class="link">4G/5G<div class="line wave"></div></div>
-    <div class="box">
-      <svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <b>通信会社の網</b>
-      <div class="role">CGNAT: <span class="chip wan">100.x</span><br>→ グローバル IP</div>
-    </div>
-    <div class="link"><div class="line"></div></div>
-    <div class="box cloud">
-      <svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>
-      <b>インターネット</b>
-    </div>
+    <div class="box"><svg viewBox="0 0 48 48"><path d="M24 14L15 44M24 14l9 30M18.5 33h11M20.5 25h7" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="#1e3a8a"/><path d="M14 6a14 14 0 0 0 0 12M34 6a14 14 0 0 1 0 12" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg><b>通信会社</b><div class="d">CGNAT<br><span class="chip wan">100.x</span> → グローバル</div><div class="cl"><svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg><b>インターネット</b></div></div>
   </div>
-  <div class="foot">IPv6（<span class="chip v6">2001:268:…</span>）はどちらのモードでも、各端末がルーター広告（RA）から自分でアドレスを作るので影響を受けない</div>
+  <div class="note">NAT とファイアウォールが止まり、<span class="chip wan">100.x</span> がそのまま 1 台に渡る。2 台目や MAC が変わった端末には IPv4 が無い。IPv6 は RA のままなので影響なし</div>
 </div>
 </div>
 <style>
-  .wrap { background: #ffffff; color: #1f2937; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 12px; line-height: 1.5; padding: 14px; border-radius: 10px; overflow-x: auto; }
-  .lead { font-weight: bold; margin-bottom: 10px; }
-  .mode { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; min-width: 640px; background: #f8fafc; }
-  .bad-mode { background: #fff7f7; border-color: #fecaca; }
-  .head { font-weight: bold; margin-bottom: 8px; }
-  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #fff; margin-right: 4px; }
-  .tag.ok { background: #2563eb; } .tag.ng { background: #dc2626; }
-  .grid { display: flex; align-items: center; }
-  .devs { display: flex; flex-direction: column; gap: 8px; width: 150px; }
-  .dev { display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 4px 6px; }
-  .dev svg { width: 34px; height: 34px; flex: none; }
-  .dev.off { border-style: dashed; color: #64748b; }
-  .box { background: #fff; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 6px; text-align: center; width: 128px; }
-  .box svg { width: 46px; height: 34px; display: block; margin: 0 auto 2px; }
-  .router { border: 2px solid #2563eb; }
-  .router.pass { border: 2px dashed #dc2626; }
-  .cloud { width: 84px; white-space: nowrap; font-size: 11px; border-style: dashed; }
-  .role { font-size: 11px; color: #334155; margin-top: 2px; }
-  .strike { text-decoration: line-through; color: #94a3b8; }
-  .link { flex: 1; min-width: 24px; text-align: center; font-size: 10px; color: #475569; }
-  .line { height: 0; border-top: 2px solid #64748b; margin: 2px 4px 0; position: relative; }
-  .line::after { content: ""; position: absolute; right: -2px; top: -6px; border: 5px solid transparent; border-left: 7px solid #64748b; }
-  .line.wave { border-top-style: dotted; }
-  .chip { display: inline-block; padding: 0 5px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
-  .chip.lan { background: #dcfce7; color: #166534; }
-  .chip.wan { background: #ffedd5; color: #9a3412; font-weight: bold; }
-  .chip.v6 { background: #ede9fe; color: #5b21b6; }
-  .chip.none { background: #fee2e2; color: #991b1b; }
-  .ok-t { color: #16a34a; font-weight: bold; } .ng-t { color: #dc2626; font-weight: bold; }
-  small { color: #b91c1c; }
-  .foot { margin-top: 8px; font-size: 11px; color: #334155; }
+  .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px; min-width:640px; }
+  .lg { font-size:11px; color:#475569; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin:0 3px 0 8px; vertical-align:-1px; }
+  .sw.on { background:#dcfce7; border:1.5px solid #16a34a; } .sw.stop { background:#f1f5f9; border:1.5px dashed #94a3b8; } .sw.warn { background:#fee2e2; border:1.5px solid #dc2626; }
+  .mode { border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:12px; min-width:640px; background:#f8fafc; }
+  .bad-mode { background:#fff7f7; border-color:#fecaca; }
+  .head { font-weight:bold; margin-bottom:8px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; color:#fff; margin-right:4px; }
+  .tag.ok { background:#2563eb; } .tag.ng { background:#dc2626; }
+  .grid { display:flex; align-items:center; }
+  .devs { display:flex; flex-direction:column; gap:8px; width:112px; flex:none; }
+  .dev { display:flex; align-items:center; gap:4px; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:4px; font-size:11px; }
+  .dev svg { width:28px; height:28px; flex:none; }
+  .dev.off { border-style:dashed; color:#64748b; }
+  .link { flex:none; width:36px; text-align:center; font-size:10px; color:#475569; }
+  .line { border-top:2px solid #64748b; margin:2px 2px 0; position:relative; }
+  .line::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:7px solid #64748b; }
+  .line.wave { border-top-style:dotted; }
+  .router { border:2px solid #2563eb; border-radius:10px; background:#fff; padding:6px; flex:1; min-width:0; }
+  .bad-mode .router { border-color:#dc2626; }
+  .rt { font-weight:bold; text-align:center; margin-bottom:4px; }
+  .sub { font-size:10px; color:#64748b; margin:6px 0 3px; }
+  .pipe { display:flex; align-items:stretch; }
+  .dist { display:flex; gap:6px; }
+  .dist .cell { flex:1; }
+  .arr { align-self:center; color:#64748b; padding:0 1px; font-size:11px; }
+  .cell { display:flex; gap:3px; border-radius:6px; padding:4px 2px; font-size:10.5px; flex:1; min-width:0; flex-direction:column; align-items:center; text-align:center; }
+  .dist .cell { flex-direction:row; text-align:left; width:auto; }
+  .cell b { font-size:11px; }
+  .cell .d { color:#334155; }
+  .ic { width:18px; height:18px; flex:none; }
+  .cell.on { background:#f0fdf4; border:1.5px solid #16a34a; color:#166534; }
+  .cell.stop { background:#f1f5f9; border:1.5px dashed #94a3b8; color:#94a3b8; }
+  .cell.stop b { text-decoration:line-through; } .cell.stop .d { color:#94a3b8; }
+  .cell.warn { background:#fef2f2; border:1.5px solid #dc2626; color:#991b1b; }
+  .box { background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:5px; text-align:center; width:92px; flex:none; font-size:11px; }
+  .box svg { width:30px; height:26px; display:block; margin:0 auto; }
+  .box .d { color:#334155; font-size:10.5px; }
+  .cl { border-top:1px dashed #cbd5e1; margin-top:5px; padding-top:3px; }
+  .chip { display:inline-block; padding:0 4px; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; }
+  .chip.lan { background:#dcfce7; color:#166534; } .chip.wan { background:#ffedd5; color:#9a3412; font-weight:bold; }
+  .chip.v6 { background:#ede9fe; color:#5b21b6; } .chip.none { background:#fee2e2; color:#991b1b; }
+  .ok-t { color:#16a34a; font-weight:bold; } .ng-t { color:#dc2626; font-weight:bold; }
+  small { color:#b91c1c; }
+  .note { margin-top:8px; font-size:11px; color:#334155; }
 </style>
 ```
 
