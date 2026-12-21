@@ -113,7 +113,8 @@ published: false
 - ブリッジモード
   - NAT をやめて、もらった `100.x` をそのまま 1 台に DHCP で渡す（IP パススルー）
   - アドレスが 1 つしかないので、受け取れるのは 1 台だけ（多くの機種では「最初に接続した端末」か「MAC アドレスで指定した端末」）
-    - ブリッジモード／IP パススルーは RFC で標準化された機能ではなく、メーカーごとの実装。例: [UniFi Mobile Router](https://help.ui.com/hc/en-us/articles/31173602814103-UniFi-Mobile-Router-Network-Modes)、[Inseego FX4100](https://inseego.com/resources/product-documentation/wavemaker-fx4100/user-guide/advanced-settings/lan-tab)
+    - ブリッジモード／IP パススルーは RFC で標準化された機能ではなく、メーカーごとの実装。例: [UniFi Mobile Router](https://help.ui.com/hc/en-us/articles/31173602814103-UniFi-Mobile-Router-Network-Modes)、[Inseego FX4100](https://inseego.com/resources/product-documentation/wavemaker-fx4100/user-guide/configuration/managing-your-network/lan-tab/ip-passthrough/)
+    - 呼び名はメーカーごとにばらばら。UniFi では、DHCP を止めて既存ネットワークに任せる「Ethernet Bridge」と、モバイル網の IP を 1 台に渡す「LTE Passthrough」が別のモード。今回の機種の「ブリッジモード」は本体の DHCP が `100.x` を配っていたので、後者（IP パススルー）に当たる
     - 今回の機種の挙動はマニュアル未確認（要確認）。DHCP の割り当てがリース期限まで端末に紐づくこと自体は RFC 2131 の仕組み
   - 本来は、後ろに自前のルーターを置くときに使うモード
 
@@ -217,6 +218,69 @@ published: false
 - `ping6` で IPv6 だけなら外まで届くことを確認
 - → **IPv6 対応サイトだけ繋がり、IPv4 しか無いサイト（例: github.com）は繋がらない**。これが「一部だけ繋がる」の正体
   - Claude などのアプリが使えていたのも IPv6 経由だったと思われる
+
+```html-embed
+<div class="wrap">
+<div class="top"><b>トラブル時の通信: IPv6 だけが外に出ていく</b></div>
+<div class="stage">
+  <div class="zone lan"><span class="zl">LAN（Wi-Fi）</span></div>
+  <div class="zone net"><span class="zl">インターネット</span></div>
+  <div class="node mac">
+    <svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="21" rx="2" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.5"/><path d="M4 34h40l-3 5H7z" fill="#1e3a8a"/></svg>
+    <b>Mac</b>
+    <div class="addr"><span class="chip v6">IPv6 ✓</span><span class="chip none">IPv4 なし</span></div>
+  </div>
+  <div class="node pw">
+    <svg viewBox="0 0 64 48"><path d="M20 14a17 17 0 0 1 24 0M25 19a10 10 0 0 1 14 0" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/><rect x="10" y="24" width="44" height="18" rx="5" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="20" cy="33" r="2.5" fill="#16a34a"/><circle cx="28" cy="33" r="2.5" fill="#16a34a"/></svg>
+    <b>ポケット WiFi</b>
+  </div>
+  <div class="node web">
+    <svg viewBox="0 0 64 44"><path d="M18 38h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 38z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/></svg>
+    <b>Web サイト</b>
+  </div>
+  <div class="lane l6">
+    <div class="track"></div>
+    <span class="pk p6"></span><span class="pk p6 d1"></span><span class="pk p6 d2"></span>
+  </div>
+  <div class="lane l4">
+    <div class="track"></div>
+    <span class="pk p4"></span><span class="pk p4 d1b"></span>
+    <span class="wall">✕</span>
+  </div>
+  <div class="cap c6"><span class="chip v6">IPv6</span> アドレスもルートもある → 届く（IPv6 対応サイトは表示できる）</div>
+  <div class="cap c4"><span class="chip wan">IPv4</span> アドレスもルートも無い → Mac から送り出せない（No route to host）</div>
+</div>
+</div>
+<style>
+  .wrap { background:#fff; color:#1f2937; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; font-size:12px; line-height:1.45; padding:14px; border-radius:10px; overflow-x:auto; }
+  .top { margin-bottom:8px; }
+  .stage { position:relative; height:200px; min-width:640px; }
+  .zone { position:absolute; top:0; bottom:54px; border:1.5px dashed #94a3b8; border-radius:10px; }
+  .zone.lan { left:0; width:340px; background:#f0f9ff; }
+  .zone.net { right:0; width:180px; background:#f8fafc; }
+  .zl { position:absolute; top:4px; left:8px; font-size:10.5px; color:#475569; font-weight:bold; }
+  .node { position:absolute; top:26px; height:104px; box-sizing:border-box; width:100px; text-align:center; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:4px; z-index:2; font-size:11px; }
+  .node svg { width:40px; height:30px; display:block; margin:0 auto; }
+  .mac { left:14px; } .pw { left:225px; border:2px solid #2563eb; } .web { right:40px; }
+  .addr { display:flex; flex-direction:column; gap:2px; margin-top:2px; align-items:center; }
+  .lane { position:absolute; left:116px; right:132px; height:14px; z-index:1; }
+  .l6 { top:84px; } .l4 { top:108px; }
+  .track { position:absolute; left:0; right:0; top:6px; border-top:2px dotted #94a3b8; }
+  .pk { position:absolute; top:0; left:0; width:14px; height:14px; border-radius:50%; }
+  .p6 { background:#7c3aed; box-shadow:0 0 0 3px #ede9fe; animation:go6 3s linear infinite; }
+  .p4 { background:#ea580c; box-shadow:0 0 0 3px #ffedd5; animation:go4 2s ease-out infinite; }
+  .d1 { animation-delay:1s; } .d2 { animation-delay:2s; } .d1b { animation-delay:1s; }
+  .wall { position:absolute; left:34px; top:-6px; font-size:20px; font-weight:bold; color:#dc2626; }
+  .l4::before { content:""; position:absolute; left:30px; top:-12px; height:38px; border-left:4px solid #dc2626; border-radius:2px; }
+  @keyframes go6 { 0% { left:0; opacity:0; } 8% { opacity:1; } 92% { opacity:1; } 100% { left:calc(100% - 14px); opacity:0; } }
+  @keyframes go4 { 0% { left:0; opacity:0; } 15% { opacity:1; } 45% { left:14px; opacity:1; transform:scale(1); } 60% { left:14px; opacity:0; transform:scale(1.6); } 100% { left:14px; opacity:0; } }
+  .cap { position:absolute; left:0; font-size:11.5px; }
+  .c6 { bottom:26px; } .c4 { bottom:4px; }
+  .chip { display:inline-block; padding:0 5px; border-radius:4px; font-family:ui-monospace,Menlo,monospace; font-size:10.5px; }
+  .chip.v6 { background:#ede9fe; color:#5b21b6; } .chip.wan { background:#ffedd5; color:#9a3412; font-weight:bold; } .chip.none { background:#fee2e2; color:#991b1b; }
+  @media (prefers-reduced-motion: reduce) { .pk { animation:none; } .p6 { left:50%; } .d1,.d2,.d1b { display:none; } }
+</style>
+```
 
 ## 調査 4: tcpdump で DHCP を覗く
 
